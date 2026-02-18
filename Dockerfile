@@ -126,6 +126,7 @@ RUN apt update && \
       libsodium-dev\
       zlib1g-dev\
       libzstd-dev\
+      libevent-dev\
     && apt clean && rm -rf /var/lib/apt/lists/*
 ARG UNBOUND_VERSION
 ADD https://nlnetlabs.nl/downloads/unbound/unbound-${UNBOUND_VERSION}.tar.gz /opt/tarballs/
@@ -153,6 +154,7 @@ RUN export MULTIARCH="$(dpkg-architecture -qDEB_HOST_MULTIARCH)" && \
     --with-chroot-dir="" \
     --with-username=nonroot \
     --with-gnu-ld \
+    --with-libevent \
     --with-pthreads \
     --without-dynlibmodule \
     --without-pythonmodule \
@@ -195,6 +197,7 @@ COPY --from=busybox /bin/cp /bin/cp
 COPY --from=busybox /bin/cat /bin/cat
 COPY --from=busybox /bin/chmod /bin/chmod
 COPY --from=busybox /bin/rm /bin/rm
+COPY --from=busybox /bin/mkdir /bin/mkdir
 
 COPY --chown=65532:65532 ./unbound.conf /opt/unbound/etc/unbound/unbound.conf
 
